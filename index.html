@@ -164,15 +164,23 @@ body.pick .langpick{animation-delay:2.75s}
 @keyframes logoin{from{opacity:0;transform:translateY(12px)}}
 @media (prefers-reduced-motion:reduce){body.pick .lg-leaf,body.pick .lg-word,body.pick .lg-tag,body.pick .lg-lz{animation:none}}
 #paysheet{z-index:25}
+#paysheet .box{padding:0;overflow:hidden;background:#fff}
+.phd{display:flex;justify-content:space-between;align-items:center;padding:18px 18px 16px;background:var(--hero);color:var(--cream);border-bottom:3px solid var(--gold)}
+.phd h2{margin:0;font-size:24px;color:var(--cream);font-family:Tajawal,system-ui,sans-serif}
+.phd .x{background:transparent;border-color:rgba(245,241,229,.45);color:var(--cream)}
+.pbody{padding:14px 16px calc(18px + env(safe-area-inset-bottom,0px));display:grid;gap:10px}
+.q button:disabled{opacity:.35;cursor:default}
+.warn{background:#fdecea;color:#8a2b22}
+.gofree{display:block;margin:8px 0 0;padding:8px 14px;border-radius:999px;border:1px solid #8a2b22;background:#fff;color:#8a2b22;font:inherit;font-size:14px;font-weight:700;cursor:pointer}
 .paylink{display:flex;align-items:center;justify-content:center;gap:7px;margin:12px auto 0;padding:8px 14px;border:0;background:none;color:var(--leaf);font:inherit;font-size:14px;font-weight:500;text-decoration:underline;text-underline-offset:3px;cursor:pointer}
 .paylink svg{width:17px;height:17px;fill:none;stroke:#c8921f;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
 .payfoot{text-align:center;padding-bottom:14px}
-.pr{padding:12px 0;border-top:1px solid var(--line);text-align:start}
-.pr small{display:block;color:#6b7a72;font-size:13px;margin-bottom:4px}
+.pr{padding:12px 14px;background:#fff;border:1px solid var(--line);border-radius:16px;text-align:start}
+.pr small{display:block;color:var(--muted);font-size:13px;margin-bottom:4px}
 .pr .v{display:flex;align-items:center;justify-content:space-between;gap:10px}
 .pr b{direction:ltr;unicode-bidi:plaintext;font-size:16px;word-break:normal;color:var(--ink);text-align:left}
 #pv-iban{white-space:nowrap;font-size:14.5px;letter-spacing:0;word-break:normal}
-.cp{flex:none;padding:7px 14px;border-radius:999px;border:1px solid var(--leaf);background:#fff;color:var(--leaf);font:inherit;font-size:14px;font-weight:700;cursor:pointer}
+.cp{flex:none;padding:7px 14px;border-radius:999px;border:1px solid var(--gold);background:var(--gold);color:var(--leaf);font:inherit;font-size:14px;font-weight:700;cursor:pointer}
 .cp.ok{background:var(--leaf);color:#fff}
 </style>
 </head>
@@ -207,10 +215,12 @@ body.pick .langpick{animation-delay:2.75s}
 <div class="sheet" id="paysheet" hidden>
   <div class="back" data-pclose></div>
   <div class="box" role="dialog" aria-modal="true" aria-label="معلومات الدفع">
-    <div class="sh2"><h2 data-t="pay">معلومات الدفع</h2><button class="x" data-pclose data-al="close" aria-label="إغلاق">✕</button></div>
+    <div class="phd"><h2 data-t="pay">معلومات الدفع</h2><button class="x" data-pclose data-al="close" aria-label="إغلاق">✕</button></div>
+    <div class="pbody">
     <div class="pr"><small data-t="iban">IBAN</small><div class="v"><b id="pv-iban"></b><button type="button" class="cp" data-copy="iban" data-t="copy">نسخ</button></div></div>
     <div class="pr"><small data-t="holder">اسم صاحب الحساب</small><div class="v"><b id="pv-holder"></b><button type="button" class="cp" data-copy="holder" data-t="copy">نسخ</button></div></div>
     <div class="pr"><small data-t="bank">البنك</small><div class="v"><b id="pv-bank"></b><button type="button" class="cp" data-copy="bank" data-t="copy">نسخ</button></div></div>
+    </div>
   </div>
 </div>
 <div class="sheet" id="sheet" hidden>
@@ -250,28 +260,33 @@ var TX={
  ar:{title:"لذة",foot:"لذة",wa:"واتساب",ig:"انستغرام",tel:"اتصال",other:"Türkçe",search:"ابحث في القائمة...",all:"الكل",
   viewCart:"عرض السلة",empty:"السلة فارغة",items:"طلب",cart:"سلتك",total:"الإجمالي",order:"اطلب عبر واتساب",clear:"تفريغ السلة",
   close:"إغلاق",dec:"إنقاص",inc:"زيادة",del:"حذف",add:"إضافة",none:"لا توجد نتائج مطابقة",ask:"اسأل عن السعر",addr:"العنوان",
-  map:"افتح الموقع في الخريطة",pay:"معلومات الدفع",iban:"IBAN",holder:"اسم صاحب الحساب",bank:"البنك",copy:"نسخ",copied:"تم ✓",pc:"قطعة",ask1:"السلام عليكم، أريد الاستفسار عن لذة",note:"هذه الأسعار لا تشمل رسوم التوصيل",sauces:"الصوصات",pick:"اختر عدد القطع أولاً لاختيار الصوص",freePick:"اختر صوصك المجاني (صوص واحد لكل طلب)",extra:"صوصات إضافية",free:"مجاني",freeo:"مجاني",freeLbl:"صوص مجاني مع الطلب",oh:"السلام عليكم، أريد طلب:",ot:"الإجمالي"},
+  map:"افتح الموقع في الخريطة",pay:"معلومات الدفع",iban:"IBAN",holder:"اسم صاحب الحساب",bank:"البنك",copy:"نسخ",copied:"تم ✓",pc:"قطعة",ask1:"السلام عليكم، أريد الاستفسار عن لذة",note:"هذه الأسعار لا تشمل رسوم التوصيل",sauces:"الصوصات",pick:"اختر عدد القطع أولاً لاختيار الصوص",freePick:"اختر صوصك المجاني (إلزامي): لك {n}، المتبقي {r}",nofree:"لا أريد صوصًا",nosauce:"بدون صوص مجاني",nofreeo:"بدون صوص مجاني",needFree:"اختر صوصك المجاني أولاً (المتبقي {r}) أو «لا أريد صوصًا»",gofree:"اختيار الصوص",extra:"صوصات إضافية",free:"مجاني",freeo:"مجاني",freeLbl:"صوص مجاني مع الطلب",oh:"السلام عليكم، أريد طلب:",ot:"الإجمالي"},
  tr:{title:"Lezzet",foot:"Lezzet",wa:"WhatsApp",ig:"Instagram",tel:"Ara",other:"العربية",search:"Menüde ara...",all:"Tümü",
   viewCart:"Sepeti Gör",empty:"Sepet boş",items:"ürün",cart:"Sepetiniz",total:"Toplam",order:"WhatsApp ile sipariş ver",clear:"Sepeti boşalt",
   close:"Kapat",dec:"Azalt",inc:"Artır",del:"Sil",add:"Ekle",none:"Eşleşen sonuç yok",ask:"Fiyat için sorun",addr:"Adres",
-  map:"Haritada aç",pay:"Ödeme bilgileri",iban:"IBAN",holder:"Hesap sahibi",bank:"Banka",copy:"Kopyala",copied:"Kopyalandı ✓",pc:"adet",note:"Bu fiyatlara teslimat ücreti dahil değildir",sauces:"Soslar",pick:"Sosu seçmek için önce adet seçin",freePick:"Ücretsiz sosunuzu seçin (her siparişte 1 adet)",extra:"Ek soslar",free:"Ücretsiz",freeo:"Ücretsiz / مجاني",freeLbl:"Siparişle ücretsiz sos",ask1:"Merhaba, Lezzet hakkında bilgi almak istiyorum / السلام عليكم، أريد الاستفسار عن لذة",
+  map:"Haritada aç",pay:"Ödeme bilgileri",iban:"IBAN",holder:"Hesap sahibi",bank:"Banka",copy:"Kopyala",copied:"Kopyalandı ✓",pc:"adet",note:"Bu fiyatlara teslimat ücreti dahil değildir",sauces:"Soslar",pick:"Sosu seçmek için önce adet seçin",freePick:"Ücretsiz sosunuzu seçin (zorunlu): hakkınız {n}, kalan {r}",nofree:"İstemiyorum",nosauce:"Ücretsiz sos yok",nofreeo:"Ücretsiz sos istemiyorum / بدون صوص مجاني",needFree:"Önce ücretsiz sosunuzu seçin (kalan {r}) veya «İstemiyorum»",gofree:"Sos seç",extra:"Ek soslar",free:"Ücretsiz",freeo:"Ücretsiz / مجاني",freeLbl:"Siparişle ücretsiz sos",ask1:"Merhaba, Lezzet hakkında bilgi almak istiyorum / السلام عليكم، أريد الاستفسار عن لذة",
   oh:"Merhaba, sipariş vermek istiyorum / السلام عليكم، أريد طلب:",ot:"Toplam / الإجمالي"}
 };
 /* ==================== */
-var L="ar";var freeSauce=-1;var cart={};var cat="all";var term="";var opened={};
+var L="ar";var freeQ=[0,0];var freeNone=false;var allow=0;var cart={};var cat="all";var term="";var opened={};
 function tx(o){return o[L]}
 var ICONS={lemon:'<svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M2.500 12.500c0-1.100.8-1.900 1.900-2C5.600 7 9 4.800 12.600 4.800c4.800 0 8.600 3.400 8.600 7.600S17.400 20 12.600 20C9 20 5.600 17.800 4.400 14.400 3.300 14.300 2.500 13.600 2.500 12.500Z" fill="#f3c316" stroke="#d9a400" stroke-width="1"/><path d="M12.600 4.800c.2-1.700 1.300-2.800 3.200-3 0 1.600-1 2.800-3.200 3Z" fill="#4f8a3a"/><path d="M8.500 9.300c1-.8 2.200-1.200 3.400-1.200" stroke="#fff" stroke-opacity=".55" stroke-width="1.400" stroke-linecap="round" fill="none"/></svg>',chili:'<svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M18.200 6.200c-5.600.2-10.400 3.600-13 10-.6 1.600-.2 3.300 1.200 3.600 1.300.3 2.700-.5 3.500-2.100 1.700-3.400 4.100-6 8.300-7.200.5-1.500.3-3.300 0-4.300Z" fill="#d7263d"/><path d="M18.200 6.200c.2-1.200.9-2.200 2.100-2.800.3 1.300-.1 2.500-.9 3.400-.3-.2-.8-.5-1.200-.6Z" fill="#4f8a3a"/><path d="M9.300 11.300c1.400-1.600 3.200-2.800 5.300-3.500" stroke="#fff" stroke-opacity=".45" stroke-width="1.200" stroke-linecap="round" fill="none"/></svg>'};
 function ics(sa){return '<span class="ics">'+sa.ic.map(function(i){return ICONS[i]}).join("")+'</span>'}
 function eachSauce(f){MENU.forEach(function(c){c.items.forEach(function(it,i){if(!it.sauce)return;SAUCES.forEach(function(sa,j){var k="S|"+c.id+i+"|"+j,q=cart[k]||0;if(q)f(it,sa,q,k)})})})}
+var TIERS={15:1,30:2,40:3,50:4,60:4,75:5,90:6};
+function tier(q){return TIERS[q]||0}
+function freeSum(){return freeQ[0]+freeQ[1]}
+function freeOk(){return allow===0||freeNone||freeSum()===allow}
 function normalize(){
-  var g=0;
+  var g=0,a=0;
   MENU.forEach(function(c){c.items.forEach(function(it,i){
     if(!it.sauce)return;var t=0;
-    it.v.forEach(function(v,j){t+=cart[c.id+i+"|"+j]||0});
+    it.v.forEach(function(v,j){var c2=cart[c.id+i+"|"+j]||0;t+=c2;a+=c2*tier(v.q)});
     g+=t;
     if(!t)SAUCES.forEach(function(sa,j){delete cart["S|"+c.id+i+"|"+j]});
   })});
-  if(!g)freeSauce=-1;
+  allow=a;
+  if(!a){freeQ=[0,0];freeNone=false}else{while(freeSum()>a){if(freeQ[1]>0)freeQ[1]--;else freeQ[0]--}}
   return g;
 }
 function totals(){
@@ -302,11 +317,15 @@ function render(){
         '<button class="add" aria-label="'+T.add+' '+tx(o.it.n)+' '+lab(v)+'" data-k="'+k+'" data-d="1">+</button></div></div>';
       });
       if(o.it.sauce){
-        h+='<div class="sx"><div class="sxh"><b>'+T.sauces+'</b><small>'+(gq?T.freePick:T.pick)+'</small></div>';
+        var rem=allow-freeSum();
+        h+='<div class="sx"><div class="sxh"><b>'+T.sauces+'</b><small>'+(gq?(freeNone?T.nosauce:T.freePick.replace("{n}",allow).replace("{r}",rem)):T.pick)+'</small></div>';
         SAUCES.forEach(function(sa,j){
-          var on=(freeSauce===j);
-          h+='<button class="frow'+(on?' on':'')+'" role="checkbox" aria-checked="'+on+'"'+(gq?'':' disabled')+' data-f="'+j+'"><span class="chk"></span><span class="l">'+tx(sa.n)+ics(sa)+'</span><span class="ftag">'+T.free+'</span></button>';
+          var fq=freeQ[j];
+          h+='<div class="row"><span class="l">'+tx(sa.n)+ics(sa)+'</span><span class="ftag">'+T.free+'</span><div class="q">'+
+          (fq?'<button aria-label="'+T.dec+'" data-fq="'+j+'" data-d="-1">−</button><b>'+fq+'</b>':'')+
+          '<button class="add"'+((gq&&rem>0)?'':' disabled')+' aria-label="'+T.add+' '+tx(sa.n)+'" data-fq="'+j+'" data-d="1">+</button></div></div>';
         });
+        h+='<button class="frow'+(freeNone?' on':'')+'" role="checkbox" aria-checked="'+freeNone+'"'+(gq?'':' disabled')+' data-fnone><span class="chk"></span><span class="l">'+T.nofree+'</span></button>';
         h+='<div class="sxh x2"><b>'+T.extra+'</b></div>';
         SAUCES.forEach(function(sa,j){
           var k="S|"+o.k+"|"+j,q=cart[k]||0;
@@ -322,7 +341,7 @@ function render(){
   });
   document.getElementById("menu").innerHTML=h||'<p class="empty">'+T.none+'</p>';
   var tt=totals(),n=tt.n,sum=tt.sum;
-  var sb=document.getElementById("send");if(n){sb.href=wa(orderText());sb.target="_blank";sb.rel="noopener";sb.setAttribute("aria-disabled","false")}else{sb.removeAttribute("href");sb.setAttribute("aria-disabled","true")}
+  var sb=document.getElementById("send");if(n&&freeOk()){sb.href=wa(orderText());sb.target="_blank";sb.rel="noopener";sb.setAttribute("aria-disabled","false")}else{sb.removeAttribute("href");sb.setAttribute("aria-disabled","true")}
   document.getElementById("tot").textContent=n?(n+" "+T.items+(sum?" · "+fmt(sum):"")):T.empty;
   document.getElementById("cartbtn").setAttribute("aria-disabled",n?"false":"true");
   if(!n)closeCart();else if(!document.getElementById("sheet").hidden)renderCart(sum);
@@ -350,9 +369,11 @@ document.addEventListener("click",function(e){
   var t=e.target.closest("button");if(!t)return;
   if(t.dataset.lang){pick(t.dataset.lang);return}
   if(t.id==="cartbtn"){if(t.getAttribute("aria-disabled")!=="true")openCart();return}
-  if(t.id==="clr"){cart={};freeSauce=-1;render();return}
-  if(t.dataset.f!==undefined){var fj=Number(t.dataset.f);freeSauce=(freeSauce===fj)?-1:fj;render();return}
-  if(t.dataset.x){if(t.dataset.x==="FREE")freeSauce=-1;else cart[t.dataset.x]=0;render();return}
+  if(t.id==="clr"){cart={};freeQ=[0,0];freeNone=false;render();return}
+  if(t.dataset.fq!==undefined){var fj=Number(t.dataset.fq),fd=Number(t.dataset.d);if(fd>0){if(freeSum()<allow){freeQ[fj]++;freeNone=false}}else if(freeQ[fj]>0)freeQ[fj]--;render();return}
+  if(t.dataset.fnone!==undefined){freeNone=!freeNone;if(freeNone)freeQ=[0,0];render();return}
+  if(t.dataset.gofree!==undefined){closeCart();var fk=null;MENU.forEach(function(c){c.items.forEach(function(it,i){if(fk||!it.sauce)return;var n=0;it.v.forEach(function(v,j){n+=cart[c.id+i+"|"+j]||0});if(n)fk={c:c.id,k:c.id+i}})});if(fk){opened[fk.c]=true;opened["i"+fk.k]=true;render();var sx=document.querySelector(".item.open .sx");if(sx)sx.scrollIntoView({behavior:"smooth",block:"center"})}return}
+  if(t.dataset.x){var dx=t.dataset.x;if(dx==="FNONE")freeNone=false;else if(dx.indexOf("FREE|")===0)freeQ[Number(dx.split("|")[1])]=0;else cart[dx]=0;render();return}
   if(t.dataset.k){cart[t.dataset.k]=Math.max(0,(cart[t.dataset.k]||0)+Number(t.dataset.d));render()}
   if(t.dataset.c){cat=t.dataset.c;if(cat!=="all")opened[cat]=true;chips();render()}
   if(t.dataset.i){var it2=t.closest(".item"),o2=!it2.classList.contains("open");it2.classList.toggle("open",o2);t.setAttribute("aria-expanded",o2);opened["i"+t.dataset.i]=o2}
@@ -365,6 +386,7 @@ var ie=document.getElementById("info");if(inf)ie.innerHTML=inf;else ie.remove();
 document.getElementById("addr").textContent=ADDRESS;
 document.getElementById("map").href="https://www.google.com/maps/search/?api=1&query="+encodeURIComponent(ADDRESS);
 document.getElementById("tel").href=PHONE?"tel:+"+PHONE:"#";
+var TRASH='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 3h6l1 2h4v2H4V5h4l1-2Zm-3 6h12l-1 11a2 2 0 0 1-2 2H9a2 2 0 0 1-2-2L6 9Zm4 2v8h2v-8h-2Zm4 0v8h2v-8h-2Z"/></svg>';
 function renderCart(sum){
   var T=TX[L],h="";
   eachLine(function(c,it,v,q,k){
@@ -372,10 +394,12 @@ function renderCart(sum){
     '<div class="q"><button aria-label="'+T.dec+'" data-k="'+k+'" data-d="-1">−</button><b>'+q+'</b><button class="add" aria-label="'+T.inc+'" data-k="'+k+'" data-d="1">+</button></div>'+
     '<span class="lt">'+(v.p!=null?fmt(v.p*q):'')+'</span><button class="del" data-x="'+k+'" aria-label="'+T.del+' '+tx(it.n)+' '+lab(v)+'"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 3h6l1 2h4v2H4V5h4l1-2Zm-3 6h12l-1 11a2 2 0 0 1-2 2H9a2 2 0 0 1-2-2L6 9Zm4 2v8h2v-8h-2Zm4 0v8h2v-8h-2Z"/></svg></button></div>';
   });
-  if(freeSauce>=0){
-    var fs=SAUCES[freeSauce];
-    h+='<div class="cl"><div class="nm"><b>'+tx(fs.n)+ics(fs)+'</b><small>'+T.freeLbl+'</small></div><span class="lt fr">'+T.free+'</span><button class="del" data-x="FREE" aria-label="'+T.del+' '+tx(fs.n)+'"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 3h6l1 2h4v2H4V5h4l1-2Zm-3 6h12l-1 11a2 2 0 0 1-2 2H9a2 2 0 0 1-2-2L6 9Zm4 2v8h2v-8h-2Zm4 0v8h2v-8h-2Z"/></svg></button></div>';
-  }
+  SAUCES.forEach(function(fs,j){
+    if(!freeQ[j])return;
+    h+='<div class="cl"><div class="nm"><b>'+tx(fs.n)+ics(fs)+'</b><small>'+T.freeLbl+'</small></div><span class="lt fr">'+freeQ[j]+' × '+T.free+'</span><button class="del" data-x="FREE|'+j+'" aria-label="'+T.del+' '+tx(fs.n)+'">'+TRASH+'</button></div>';
+  });
+  if(freeNone)h+='<div class="cl"><div class="nm"><b>'+T.nosauce+'</b></div><span class="lt fr"></span><button class="del" data-x="FNONE" aria-label="'+T.del+'">'+TRASH+'</button></div>';
+  if(!freeOk())h+='<div class="note warn">'+T.needFree.replace("{r}",allow-freeSum())+'<button class="gofree" data-gofree>'+T.gofree+'</button></div>';
   eachSauce(function(it,sa,q,k){
     h+='<div class="cl"><div class="nm"><b>'+tx(sa.n)+ics(sa)+'</b><small>'+tx(it.n)+' · '+fmt(sa.p)+'</small></div>'+
     '<div class="q"><button aria-label="'+T.dec+'" data-k="'+k+'" data-d="-1">−</button><b>'+q+'</b><button class="add" aria-label="'+T.inc+'" data-k="'+k+'" data-d="1">+</button></div>'+
@@ -413,7 +437,8 @@ function orderText(){
   eachLine(function(c,it,v,q){
     var nm=tx(it.n)+(L==="tr"?" ("+it.n.ar+")":"");
     l.push("• "+nm+" – "+lab(v)+" × "+q+(v.p!=null?" = "+fmt(v.p*q):""))});
-  if(freeSauce>=0){var fs=SAUCES[freeSauce];l.push("• "+tx(fs.n)+(L==="tr"?" ("+fs.n.ar+")":"")+" – "+T.freeo)}
+  SAUCES.forEach(function(fs,j){if(freeQ[j])l.push("• "+tx(fs.n)+(L==="tr"?" ("+fs.n.ar+")":"")+" × "+freeQ[j]+" – "+T.freeo)});
+  if(freeNone)l.push("• "+T.nofreeo);
   eachSauce(function(it,sa,q){
     var nm=tx(sa.n)+(L==="tr"?" ("+sa.n.ar+")":"");
     l.push("• "+nm+" – "+tx(it.n)+" × "+q+" = "+fmt(sa.p*q))});
