@@ -169,6 +169,7 @@ body.pick .langpick{animation-delay:2.75s}
 .phd h2{margin:0;font-size:24px;color:var(--cream);font-family:Tajawal,system-ui,sans-serif}
 .phd .x{background:transparent;border-color:rgba(245,241,229,.45);color:var(--cream)}
 .pbody{padding:14px 16px calc(18px + env(safe-area-inset-bottom,0px));display:grid;gap:10px}
+.kg{display:inline-block;min-width:64px;text-align:center;margin-inline-start:8px;padding:2px 9px;border-radius:999px;background:#fbf3df;color:#8a6410;border:1px solid var(--gold);font-size:12px;font-weight:700;vertical-align:middle}
 .q button:disabled{opacity:.35;cursor:default}
 .warn{background:#fdecea;color:#8a2b22}
 .gofree{display:block;margin:8px 0 0;padding:8px 14px;border-radius:999px;border:1px solid #8a2b22;background:#fff;color:#8a2b22;font:inherit;font-size:14px;font-weight:700;cursor:pointer}
@@ -243,13 +244,14 @@ var INSTAGRAM = "";    // اسم الحساب بدون @
 var PAY = {iban:"TR54 0082 9000 0949 1052 4196 92", holder:"Gehan Ali Mohammed Muslem Al-hamdi", bank:"Papara"};
 var ADDRESS = "Piri Reis, 2268. Sk. Esenyurt/İstanbul";
 var SIZES=[15,30,40,50,60,75,90];
-function vars(rate){return SIZES.map(function(n){return {q:n,p:n*rate}})}
+var NOTES={20:{ar:"½ كيلو",tr:"½ kilo"},40:{ar:"1 كيلو",tr:"1 kilo"}};
+function vars(rate){return [15,20,30,40,50,60,75,90].map(function(n){var v={q:n,p:n*rate};if(NOTES[n])v.note=NOTES[n];return v})}
 var SAUCES=[{n:{ar:"صوص لذة",tr:"Lezzet Sosu"},p:20,ic:["lemon"]},{n:{ar:"صوص لذة حار",tr:"Acılı Lezzet Sosu"},p:20,ic:["lemon","chili"]}];
 var MENU = [
  {id:"grape", t:{ar:"ورق العنب",tr:"Yaprak Sarma"}, d:{ar:"محشي يدويًا ويُطهى طازجًا",tr:"El yapımı, taze pişirilir"},
   items:[
-   {n:{ar:"ورق عنب بالأرز واللحم",tr:"Etli Yaprak Sarma"}, s:{ar:"حشوة أرز مع لحم",tr:"Pirinç ve kıymalı iç harç"}, img:"g1", sauce:true, v:vars(18)},
-   {n:{ar:"ورق عنب بالأرز",tr:"Pirinçli Yaprak Sarma"}, s:{ar:"حشوة أرز فقط",tr:"Sadece pirinç harçlı"}, img:"g2", sauce:true, v:vars(11)}
+   {n:{ar:"ورق عنب بالأرز واللحم",tr:"Etli Yaprak Sarma"}, s:{ar:"حشوة أرز مع لحم",tr:"Pirinç ve kıymalı iç harç"}, img:"g1", sauce:true, v:vars(22)},
+   {n:{ar:"ورق عنب بالأرز",tr:"Pirinçli Yaprak Sarma"}, s:{ar:"حشوة أرز فقط",tr:"Sadece pirinç harçlı"}, img:"g2", sauce:true, v:vars(16)}
   ]},
  {id:"pastry", t:{ar:"المعجنات",tr:"Hamur İşleri"}, d:{ar:"مخبوزات بيتية",tr:"Ev yapımı hamur işleri"},
   items:[
@@ -260,7 +262,7 @@ var TX={
  ar:{title:"لذة",foot:"لذة",wa:"واتساب",ig:"انستغرام",tel:"اتصال",other:"Türkçe",search:"ابحث في القائمة...",all:"الكل",
   viewCart:"عرض السلة",empty:"السلة فارغة",items:"طلب",cart:"سلتك",total:"الإجمالي",order:"اطلب عبر واتساب",clear:"تفريغ السلة",
   close:"إغلاق",dec:"إنقاص",inc:"زيادة",del:"حذف",add:"إضافة",none:"لا توجد نتائج مطابقة",ask:"اسأل عن السعر",addr:"العنوان",
-  map:"افتح الموقع في الخريطة",pay:"معلومات الدفع",iban:"IBAN",holder:"اسم صاحب الحساب",bank:"البنك",copy:"نسخ",copied:"تم ✓",pc:"قطعة",ask1:"السلام عليكم، أريد الاستفسار عن لذة",note:"هذه الأسعار لا تشمل رسوم التوصيل",sauces:"الصوصات",pick:"اختر عدد القطع أولاً لاختيار الصوص",freePick:"اختر صوصك المجاني (إلزامي): لك {n}، المتبقي {r}",nofree:"لا أريد صوصًا",nosauce:"بدون صوص مجاني",nofreeo:"بدون صوص مجاني",needFree:"اختر صوصك المجاني أولاً (المتبقي {r}) أو «لا أريد صوصًا»",gofree:"اختيار الصوص",extra:"صوصات إضافية",free:"مجاني",freeo:"مجاني",freeLbl:"صوص مجاني مع الطلب",oh:"السلام عليكم، أريد طلب:",ot:"الإجمالي"},
+  map:"افتح الموقع في الخريطة",pay:"معلومات الدفع",iban:"IBAN",holder:"اسم صاحب الحساب",bank:"البنك",copy:"نسخ",copied:"تم ✓",pc:"قطعة",ask1:"السلام عليكم، أريد الاستفسار عن لذة",note:"هذه الأسعار لا تشمل رسوم التوصيل",sauces:"الصوصات",pick:"اختر عدد القطع أولاً لاختيار الصوص",freePick:"اختر صوصك المجاني (إلزامي): لك {n}، المتبقي {r}",nofree:"لا أريد",nosauce:"بدون صوص مجاني",nofreeo:"بدون صوص مجاني",needFree:"اختر صوصك المجاني أولاً (المتبقي {r}) أو «لا أريد»",gofree:"اختيار الصوص",extra:"صوصات إضافية",free:"مجاني",freeo:"مجاني",freeLbl:"صوص مجاني مع الطلب",oh:"السلام عليكم، أريد طلب:",ot:"الإجمالي"},
  tr:{title:"Lezzet",foot:"Lezzet",wa:"WhatsApp",ig:"Instagram",tel:"Ara",other:"العربية",search:"Menüde ara...",all:"Tümü",
   viewCart:"Sepeti Gör",empty:"Sepet boş",items:"ürün",cart:"Sepetiniz",total:"Toplam",order:"WhatsApp ile sipariş ver",clear:"Sepeti boşalt",
   close:"Kapat",dec:"Azalt",inc:"Artır",del:"Sil",add:"Ekle",none:"Eşleşen sonuç yok",ask:"Fiyat için sorun",addr:"Adres",
@@ -273,7 +275,7 @@ function tx(o){return o[L]}
 var ICONS={lemon:'<svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M2.500 12.500c0-1.100.8-1.900 1.900-2C5.600 7 9 4.800 12.600 4.800c4.800 0 8.600 3.400 8.600 7.600S17.400 20 12.600 20C9 20 5.600 17.800 4.400 14.400 3.300 14.300 2.500 13.600 2.500 12.500Z" fill="#f3c316" stroke="#d9a400" stroke-width="1"/><path d="M12.600 4.800c.2-1.700 1.300-2.800 3.200-3 0 1.600-1 2.800-3.200 3Z" fill="#4f8a3a"/><path d="M8.500 9.300c1-.8 2.200-1.200 3.400-1.200" stroke="#fff" stroke-opacity=".55" stroke-width="1.400" stroke-linecap="round" fill="none"/></svg>',chili:'<svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M18.200 6.200c-5.600.2-10.400 3.600-13 10-.6 1.600-.2 3.300 1.200 3.600 1.300.3 2.700-.5 3.500-2.100 1.700-3.400 4.100-6 8.300-7.200.5-1.500.3-3.300 0-4.300Z" fill="#d7263d"/><path d="M18.200 6.200c.2-1.200.9-2.200 2.100-2.800.3 1.300-.1 2.500-.9 3.400-.3-.2-.8-.5-1.200-.6Z" fill="#4f8a3a"/><path d="M9.300 11.300c1.400-1.600 3.200-2.800 5.300-3.500" stroke="#fff" stroke-opacity=".45" stroke-width="1.200" stroke-linecap="round" fill="none"/></svg>'};
 function ics(sa){return '<span class="ics">'+sa.ic.map(function(i){return ICONS[i]}).join("")+'</span>'}
 function eachSauce(f){MENU.forEach(function(c){c.items.forEach(function(it,i){if(!it.sauce)return;SAUCES.forEach(function(sa,j){var k="S|"+c.id+i+"|"+j,q=cart[k]||0;if(q)f(it,sa,q,k)})})})}
-var TIERS={15:1,30:2,40:3,50:4,60:4,75:5,90:6};
+var TIERS={15:1,20:1,30:2,40:3,50:4,60:4,75:5,90:6};
 function tier(q){return TIERS[q]||0}
 function freeSum(){return freeQ[0]+freeQ[1]}
 function freeOk(){return allow===0||freeNone||freeSum()===allow}
@@ -295,7 +297,8 @@ function totals(){
   eachSauce(function(it,sa,q){sum+=q*sa.p});
   return {n:n,sum:sum};
 }
-function lab(v){return v.q+" "+TX[L].pc}
+function lab(v){return v.q+" "+TX[L].pc+(v.note?" ("+tx(v.note)+")":"")}
+function labp(v){return v.q+" "+TX[L].pc+(v.note?'<span class="kg k'+v.q+'">'+tx(v.note)+'</span>':"")}
 function lc(x){return String(x).toLocaleLowerCase(L==="tr"?"tr":"en")}
 function fmt(p){return p+" "+CURRENCY}
 function render(){
@@ -312,7 +315,7 @@ function render(){
       h+='<article class="item'+(oi?' open':'')+'"><button class="ihd" data-i="'+o.k+'" aria-expanded="'+oi+'"><span class="ph '+o.it.img+'" role="img" aria-label="'+tx(o.it.n)+'"></span><span class="ib"><span><h3>'+tx(o.it.n)+'</h3><span class="s">'+tx(o.it.s)+'</span></span><span class="side">'+(cnt?'<span class="cnt">'+cnt+'</span>':'')+'<span class="chev2"></span></span></span></button><div class="panel"><div class="pin">';
       o.it.v.forEach(function(v,j){
         var k=o.k+"|"+j,q=cart[k]||0;
-        h+='<div class="row"><span class="l">'+lab(v)+'</span><span class="price">'+(v.p==null?T.ask:fmt(v.p))+'</span><div class="q">'+
+        h+='<div class="row"><span class="l">'+labp(v)+'</span><span class="price">'+(v.p==null?T.ask:fmt(v.p))+'</span><div class="q">'+
         (q?'<button aria-label="'+T.dec+'" data-k="'+k+'" data-d="-1">−</button><b>'+q+'</b>':'')+
         '<button class="add" aria-label="'+T.add+' '+tx(o.it.n)+' '+lab(v)+'" data-k="'+k+'" data-d="1">+</button></div></div>';
       });
