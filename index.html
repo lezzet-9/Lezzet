@@ -249,8 +249,9 @@ var PAY = {iban:"TR54 0082 9000 0949 1052 4196 92", holder:"Gehan Ali Mohammed M
 var ADDRESS = "Piri Reis, 2268. Sk. Esenyurt/İstanbul";
 var SIZES=[15,30,40,50,60,75,90];
 var NOTES={20:{ar:"½ كيلو",tr:"½ kilo"},40:{ar:"1 كيلو",tr:"1 kilo"}};
+var NINJA_ON=false; // اجعلها true لتفعيل عرض نينجا
 var NINJA={ar:"عرض نينجا",tr:"Ninja Kampanyası"};
-function vars(rate,nq){var out=[15,20,30,40,50,60,75,90].map(function(n){var v={q:n,p:n*rate,u:"g"};if(NOTES[n])v.note=NOTES[n];return v});if(nq)out.unshift({q:nq,p:160,u:"g",ninja:true});return out}
+function vars(rate,nq){var out=[15,20,30,40,50,60,75,90].map(function(n){var v={q:n,p:n*rate,u:"g"};if(NOTES[n])v.note=NOTES[n];return v});if(nq&&NINJA_ON)out.unshift({q:nq,p:160,u:"g",ninja:true});return out}
 var SAUCES=[{n:{ar:"صوص لذة",tr:"Lezzet Sosu"},p:20,ic:["lemon"]},{n:{ar:"صوص لذة حار",tr:"Acılı Lezzet Sosu"},p:20,ic:["lemon","chili"]}];
 var MENU = [
  {id:"grape", t:{ar:"ورق العنب",tr:"Yaprak Sarma"}, d:{ar:"محشي يدويًا ويُطهى طازجًا",tr:"El yapımı, taze pişirilir"},
